@@ -1,0 +1,14 @@
+name: nulskip
+description: Fail when a change loses, skips or empties a test, or silences a check
+inputs:
+  base:
+    description: The branch or commit that the work started from. Left empty, the base of the pull request or the commit before the push.
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base || github.event.pull_request.base.sha || github.event.before }}
+        NULSKIP: ${{ github.action_path }}/bin/nulskip
+      run: python3 -I "$NULSKIP" -- "$BASE"

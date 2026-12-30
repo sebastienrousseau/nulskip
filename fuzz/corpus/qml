@@ -1,0 +1,1 @@
+function test_a() { compare(1, 1) }

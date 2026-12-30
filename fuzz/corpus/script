@@ -1,0 +1,1 @@
+test.each([1])('a', { skip: b }, () => { /[}/]/; expect(`${1}`); }); // @ts-ignore

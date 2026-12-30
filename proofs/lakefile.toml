@@ -1,0 +1,6 @@
+name = "nulskipproofs"
+version = "0.0.1"
+defaultTargets = ["Counting"]
+
+[[lean_lib]]
+name = "Counting"

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use nulskip, please cite it with this file.
+title: nulskip
+type: software
+version: 0.0.1
+license: [MIT, Apache-2.0]
+repository-code: https://github.com/sebastienrousseau/nulskip
+authors:
+  - family-names: Rousseau
+    given-names: Sebastien

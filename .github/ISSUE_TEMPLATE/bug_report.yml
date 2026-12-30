@@ -1,0 +1,19 @@
+name: Bug Report
+description: Report a defect or unexpected behaviour
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the issue and expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The command, the two states of the code that it compared, and what it printed.
+    validations:
+      required: true

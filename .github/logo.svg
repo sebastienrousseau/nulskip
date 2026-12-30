@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="nulskip: two tests that run, and the one that is missing">
+  <rect width="128" height="128" rx="28" fill="#14213D"/>
+  <g transform="translate(0 17)">
+  <circle cx="30" cy="64" r="12" fill="#FFFFFF"/>
+  <circle cx="64" cy="64" r="11" fill="none" stroke="#FCA311" stroke-width="4" stroke-dasharray="7 4.52"/>
+  <circle cx="98" cy="64" r="12" fill="#FFFFFF"/>
+  <path d="M30 42a34 26 0 0 1 64-3" fill="none" stroke="#FCA311" stroke-width="6" stroke-linecap="round"/>
+  <path d="M98 26l-3 15-14-6" fill="none" stroke="#FCA311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
