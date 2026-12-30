@@ -3,6 +3,7 @@
 
 import contextlib
 import io
+import json
 import random
 import runpy
 import subprocess
@@ -47,6 +48,22 @@ class ReadmeCheck(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()) as said:
                 self.assertEqual(script["main"](), 1)
         self.assertIn("README.md: docs/a.md is not there", said.getvalue())
+
+
+class Workflows(unittest.TestCase):
+    """.github/workflows and proofs, which only GitHub runs."""
+
+    def test_a_command_with_a_colon_and_a_space_stands_in_quotes(self):
+        # Without them GitHub cannot read the file, and runs none of its checks.
+        for file in sorted(ROOT.glob(".github/workflows/*.yml")):
+            for line in file.read_text(encoding="utf-8").splitlines():
+                command = line.partition("run: ")[2]
+                self.assertFalse(": " in command and command[0] not in "\"'|>", f"{file.name}: {line.strip()}")
+
+    def test_the_proof_has_the_manifest_that_lean_asks_for(self):
+        manifest = json.loads((ROOT / "proofs/lake-manifest.json").read_text(encoding="utf-8"))
+        self.assertIn(f'name = "{manifest["name"]}"', (ROOT / "proofs/lakefile.toml").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["packages"], [])
 
 
 class Bench(Repository):
